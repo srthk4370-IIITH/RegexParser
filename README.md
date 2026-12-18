@@ -4,6 +4,8 @@ A regular expression engine written from scratch in Python. No `re`, no backtrac
 
 ## Run it
 
+Needs Python 3.14 or newer.
+
 Give it a pattern on the first line of stdin and the words to test on the lines after. It prints the words that match.
 
 ```bash
@@ -38,8 +40,9 @@ printf 'ab*\nab abb a b\n' | python regexpert.py --debug
 | `a+` | one or more |
 | `a?` | zero or one |
 | `(...)` | grouping |
-| `[abc]` | character class |
 | `\.` | escape, for a literal operator |
+
+Character classes such as `[abc]` are not working yet: the program hangs on them.
 
 A malformed pattern prints `Parse Error` to stderr and exits with status 1.
 
